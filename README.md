@@ -1,16 +1,91 @@
-# Linear Factory — jurnal de versiuni
+# Linear Factory
 
 > **Atentie.** Aceasta documentatie este facuta de Agentul Grok. Agentul Grok se ocupa de commit-uri, de `git push` si de numerotarea versiunilor.
 
-Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linear Factory**, pe masura ce proiectul este scris. Versiunile sunt in ordine inversa: ultima este prima pe pagina, prima versiune a aplicatiei este la final.
+**Linear Factory** este o aplicatie web de gestiune pentru o fabrica de componente liniare. Proiectul este realizat pentru **Universitatea Tehnica din Cluj-Napoca (UTCN)**, la disciplina **Programare Orientata pe Obiecte**.
 
-### Rulare
+Aplicatia urmareste stocul de bare de otel, comenzile clientilor si solicitarile interne ale fabricii. Operatorul poate adauga si sterge bare, poate plasa o comanda cu alocare Best-Fit, poate finaliza sau anula comanda, poate inregistra cereri de laborator si tichete de asistenta, apoi poate filtra solicitarile si vedea auditul de conformitate.
+
+Datele sunt tinute in memorie. La pornire, `AppConfig` creeaza `FabricaService` si incarca un set de date demo: masinarii, bare, o comanda, cereri de laborator si un tichet.
+
+## Ce face aplicatia
+
+- tine stocul de bare sincronizat cu un arbore Red-Black, folosit la cautarea Best-Fit
+- plaseaza comenzi: pentru fiecare bucata se alege cea mai scurta bara care acopera lungimea ceruta
+- pastreaza resturile de cel putin 200 mm si le poate taia din nou in aceeasi comanda; sub acest prag, restul se numara ca deseu
+- finalizeaza o comanda activa si scoate din stoc barele rezervate pentru ea
+- anuleaza o comanda doar daca resturile produse de ea mai sunt disponibile
+- inregistreaza cereri de laborator legate de o comanda sau de o masinarie
+- deschide tichete de asistenta pentru masinarii si le actualizeaza statusul
+- filtreaza solicitarile dupa prioritate, status si masinarie, ordonate dupa scorul de urgenta
+- ruleaza un audit pentru masinariile si barele neconforme
+
+Daca stocul nu ajunge pentru toata comanda, alocarea se anuleaza si arborele revine la starea de dinainte.
+
+## Arhitectura
+
+Aplicatia foloseste Spring Boot si Thymeleaf, pe structura MVC.
+
+- **Model:** clasele de domeniu, interfata `Inspectabil`, `RedBlackTree` si `FabricaService`
+- **View:** trei pagini HTML randate cu Thymeleaf
+- **Controller:** `ComenziController`, `StocController` si `SolicitariController` preiau cererile HTTP, apeleaza serviciul si intorc erorile ca mesaje in pagina
+
+| Pachet | Rol |
+| --- | --- |
+| `ro.fabrica.linear_factory` | Pornirea aplicatiei |
+| `interfaces` | Contractul `Inspectabil` |
+| `enums` | Stari si clasificari |
+| `model` | Entitatile de domeniu |
+| `algorithm` | `RedBlackTree` |
+| `exceptii` | Exceptiile de domeniu |
+| `service` | `FabricaService` |
+| `controller` | Paginile si actiunile web |
+| `config` | Bean-ul de serviciu si datele demo |
+
+## Domeniul
+
+`Inspectabil` cere `esteConform()` si `genereazaRaportInspectie()`. Il implementeaza `Masinarie` si `BaraSina`.
+
+`Solicitare` este clasa abstracta pentru id, descriere, prioritate, rol si data. `CerereLaborator` si `TichetAsistenta` calculeaza diferit scorul de urgenta: cererea creste cand termenul este aproape sau depasit, tichetul creste daca masinaria este `DEFECTA`.
+
+- `BaraSina` — cod, material, lungime, status; este conforma de la 200 mm
+- `Comanda` — client, lungime, cantitate, status, barele alocate si rezultatul debitarii
+- `RezultatAlocare` — barele folosite, resturile, consumul si deseul
+- `Masinarie` — status, viteza, toleranta, ore pana la calibrare; este conforma daca este `FUNCTIONALA` si mai are ore pana la calibrare
+
+`RedBlackTree` tine cate o bara pe nod. Compararea se face intai dupa lungime, apoi dupa cod. `findBestFit` gaseste cea mai mica bara care acopera cererea.
+
+Exceptiile de domeniu sunt `DateInvalideException`, `ResursaInexistentaException`, `StareInvalidaException` si `StocInsuficientException`.
+
+## Concepte POO
+
+`Solicitare` este abstracta pentru ca o cerere de laborator si un tichet impart aceleasi date, dar nu acelasi calcul de urgenta.
+
+`Inspectabil` leaga doua tipuri diferite, masinaria si bara, in acelasi audit. Metoda de audit parcurge entitatile si apeleaza `esteConform()`.
+
+`filtreazaSolicitari` este supraincarcata: doar dupa prioritate, sau dupa prioritate si status.
+
+Colectiile folosite sunt `Map` pentru acces dupa id, `List` pentru istoric si sortare, `Set` pentru materialele disponibile. Arborele acopera cautarea celei mai mici bare suficient de lungi.
+
+## Ecrane
+
+- `/` si `/comenzi` — plasare comanda, lista, finalizare si anulare
+- `/stoc` — adaugare, materiale, toate barele, ordinea din arbore si audit
+- `/solicitari` — cereri, tichete, filtre, evaluare si tabelul masinariilor
+
+## Rulare
+
+Java 21 si Maven wrapper-ul din proiect.
 
 ```
 .\mvnw.cmd spring-boot:run
 ```
 
 Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
+
+## Jurnal de versiuni
+
+Acest depozit pastreaza copiile pe versiuni ale proiectului, pe masura ce proiectul este scris. Versiunile sunt in ordine inversa: ultima este prima pe pagina, prima versiune a aplicatiei este la final.
 
 ## Versiunea 1.7
 
