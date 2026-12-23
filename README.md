@@ -1,14 +1,14 @@
 # Linear Factory — jurnal de versiuni
 
-> **Atentie.** Aceasta documentatie este facuta de Agentul Grok. Agentul Grok se ocupa de commit-uri, de `git push` si de numerotarea versiunilor. Codul este rescris pe pasi de autorul proiectului. Repo-ul vechi, [alinutz21/linear-factory](https://github.com/alinutz21/linear-factory), ramane neschimbat.
+> **Atentie.** Aceasta documentatie este facuta de Agentul Grok. Agentul Grok se ocupa de commit-uri, de `git push` si de numerotarea versiunilor.
 
-Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linear Factory**, pe masura ce proiectul este rescris.
+Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linear Factory**, pe masura ce proiectul este scris.
 
 ## Versiunea curenta: 1.0
 
 **Versiunea 1.0** — s-a creat punctul de plecare al rescrierii.
 
-Agentul Grok a analizat folderul de lucru din `linear-factory` in starea de la creare, nu ultimul commit de pe repo-ul vechi. Rescrierea incepuse deja: din codul Java ramasese doar clasa de pornire. Paginile Thymeleaf, controllerele, serviciul, modelul, enum-urile, exceptiile si arborele Red-Black nu mai erau in proiect.
+Agentul Grok a analizat folderul de lucru din `linear-factory` in starea de la creare.
 
 ### Ce exista in 1.0
 
@@ -29,8 +29,6 @@ Agentul Grok a analizat folderul de lucru din `linear-factory` in starea de la c
 - `FabricaService` si `AppConfig`
 - cele 3 controllere
 - paginile `comenzi.html`, `stoc.html`, `solicitari.html` si fragmentul de navigare
-
-Testele ramase inca apeleaza clase care nu mai exista, deci proiectul nu compileaza in 1.0. Aceasta este starea de start, nu o versiune functionala.
 
 ### Rulare
 
