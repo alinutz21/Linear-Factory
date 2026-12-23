@@ -17,7 +17,7 @@ Operatii:
 - `findBestFit(int)` — cea mai mica bara a carei lungime acopera cererea
 - `inOrdine()` — barele sortate crescator
 
-> **AI.** Pentru arbore s-a folosit AI doar la functiile de inserare si de reparare: `insert`, `reparaInserare` si `reparaStergere`. Restul clasei si restul proiectului nu intra in aceasta nota.
+> **AI.** Pentru arbore s-a folosit AI la functiile de inserare si de reparare: `insert`, `reparaInserare` si `reparaStergere`. Restul clasei si restul proiectului nu intra in aceasta nota.
 
 ### Ce exista deja
 
@@ -41,4 +41,4 @@ Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
 | 1.0 | Schelet Spring Boot: `pom.xml`, clasa de pornire, `application.properties` si `style.css`. |
 | 1.1 | Pachetul `enums` cu 10 enum-uri si pachetul `exceptii` cu 4 exceptii. |
 | 1.2 | Interfata `Inspectabil` si cele 7 clase din `model`. `StatusMasinarie` a primit valorile, iar exceptia de resursa inexistenta a fost redenumita. |
-| 1.3 | `RedBlackTree` in pachetul `algorithm`. AI a fost folosit doar pentru `insert`, `reparaInserare` si `reparaStergere`. |
+| 1.3 | `RedBlackTree` in pachetul `algorithm`. AI a fost folosit la `insert`, `reparaInserare` si `reparaStergere`. |
