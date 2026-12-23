@@ -25,6 +25,12 @@ public class CerereLaborator extends Solicitare{
         this.observatii = "";
     }
 
+    public void evalueaza(VerdictEvaluare verdict, String observatii) {
+        this.verdict = verdict;
+        this.observatii = observatii == null ? "" : observatii;
+        this.status = verdict == VerdictEvaluare.APROBATA ? StatusCerere.APROBATA : StatusCerere.RESPINSA;
+    }
+
     @Override
     public String getStatusText() {
         return status.name();

@@ -132,7 +132,7 @@ public class RedBlackTree {
         }
         return NIL;
     }
-
+    
     // intai lungimea, la egalitate codul, ca doua bare de aceeasi lungime sa nu se calce
     private int compara(BaraSina a, BaraSina b){
         int cmp = Integer.compare(a.getLungimeMm(),b.getLungimeMm());
@@ -141,7 +141,7 @@ public class RedBlackTree {
         }
         return a.getCod().compareTo(b.getCod());
     }
-
+    
     private void rotatieStanga(Nod x) {
         if (x.dreapta != NIL) {
             Nod y = x.dreapta;

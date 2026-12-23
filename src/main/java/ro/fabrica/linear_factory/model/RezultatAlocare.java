@@ -6,29 +6,26 @@ import java.util.List;
 
 public class RezultatAlocare {
     private final List<BaraSina> bareFolosite;
-    private final List<BaraSina> resturiFolosite;
+    private final List<BaraSina> resturiRefolosibile;
     private final int materialConsumatMm;
     private final int deseuTotalMm;
 
-    public RezultatAlocare(List<BaraSina> bareFolosite, List<BaraSina> resturiFolosite, int materialConsumatMm, int deseuTotalMm) {
-        this.bareFolosite = bareFolosite;
-        this.resturiFolosite = resturiFolosite;
+    public RezultatAlocare(List<BaraSina> bareFolosite,
+                           List<BaraSina> resturiRefolosibile,
+                           int materialConsumatMm,
+                           int deseuTotalMm) {
+        this.bareFolosite = copie(bareFolosite);
+        this.resturiRefolosibile = copie(resturiRefolosibile);
         this.materialConsumatMm = materialConsumatMm;
         this.deseuTotalMm = deseuTotalMm;
-    }
-
-    private static List<BaraSina> copie(List<BaraSina> sursa){
-        if(sursa == null || sursa.isEmpty())
-            return Collections.emptyList();
-        return Collections.unmodifiableList(new ArrayList<>(sursa));
     }
 
     public List<BaraSina> getBareFolosite() {
         return bareFolosite;
     }
 
-    public List<BaraSina> getResturiFolosite() {
-        return resturiFolosite;
+    public List<BaraSina> getResturiRefolosibile() {
+        return resturiRefolosibile;
     }
 
     public int getMaterialConsumatMm() {
@@ -37,5 +34,12 @@ public class RezultatAlocare {
 
     public int getDeseuTotalMm() {
         return deseuTotalMm;
+    }
+
+    private static List<BaraSina> copie(List<BaraSina> sursa) {
+        if (sursa == null || sursa.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return Collections.unmodifiableList(new ArrayList<>(sursa));
     }
 }

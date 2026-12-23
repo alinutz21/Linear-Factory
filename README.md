@@ -12,6 +12,30 @@ Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linea
 
 Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
 
+## Versiunea 1.4
+
+**Versiunea 1.4** — s-a creat `FabricaService`.
+
+Pachetul `service` tine stocul, comenzile, masinariile si solicitarile in memorie. Arborele Best-Fit este folosit la plasarea comenzii.
+
+Operatii:
+
+- `adaugaBaraStoc`, `stergeBaraStoc`
+- `plaseazaComandaBestFit` — alocare Best-Fit, cu rollback daca stocul nu ajunge
+- `finalieazaComanda`, `anuleazaComanda`
+- `creeazaCerereLaborator`, `evalueazaCerere`
+- `creeazaTichetAsistenta`, `actualizeazaTichet`
+- `filtreazaSolicitari` (supraincarcata), `filtreazaTicheteDupaMasinarie`, `executaAuditConformitate`
+- `incarcaDateDemo` — 3 masinarii, 5 bare, 1 comanda, 2 cereri de laborator si 1 tichet
+
+> **AI.** Datele din `incarcaDateDemo` sunt generate cu AI.
+
+### Ce s-a actualizat din 1.2
+
+- `CerereLaborator` are metoda `evalueaza`
+- `Comanda` foloseste `adaugaCodBaraAlocata`
+- `RezultatAlocare` pastreaza `resturiRefolosibile` intr-o lista nemodificabila
+
 ## Versiunea 1.3
 
 **Versiunea 1.3** — s-a creat `RedBlackTree`.

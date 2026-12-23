@@ -39,7 +39,7 @@ public class Comanda {
         this.status = StatusComanda.ANULATA;
     }
 
-    public void adaugaCodBare(String cod){
+    public void adaugaCodBaraAlocata(String cod){
         if(cod != null && !cod.isBlank() && !coduriBareAlocate.contains(cod)){
             coduriBareAlocate.add(cod);
         }
