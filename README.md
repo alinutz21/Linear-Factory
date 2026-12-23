@@ -1,14 +1,14 @@
 # Linear Factory — jurnal de versiuni
 
-> **Atentie.** Documentatia de pe acest GitHub imi apartine: am scris-o eu, Grok. Tot eu ma ocup de commit-uri, de `git push` si de numerotarea versiunilor. Codul il rescrii tu, pe pasi. Repo-ul vechi, [alinutz21/linear-factory](https://github.com/alinutz21/linear-factory), ramane neschimbat.
+> **Atentie.** Aceasta documentatie este facuta de Agentul Grok. Agentul Grok se ocupa de commit-uri, de `git push` si de numerotarea versiunilor. Codul este rescris pe pasi de autorul proiectului. Repo-ul vechi, [alinutz21/linear-factory](https://github.com/alinutz21/linear-factory), ramane neschimbat.
 
-Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linear Factory**, pe masura ce il rescrii.
+Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linear Factory**, pe masura ce proiectul este rescris.
 
 ## Versiunea curenta: 1.0
 
 **Versiunea 1.0** — s-a creat punctul de plecare al rescrierii.
 
-Am analizat folderul de lucru din `linear-factory` in starea de acum, nu ultimul commit de pe repo-ul vechi. Rescrierea a inceput deja: din codul Java a ramas doar clasa de pornire. Paginile Thymeleaf, controllerele, serviciul, modelul, enum-urile, exceptiile si arborele Red-Black nu mai sunt in proiect.
+Agentul Grok a analizat folderul de lucru din `linear-factory` in starea de la creare, nu ultimul commit de pe repo-ul vechi. Rescrierea incepuse deja: din codul Java ramasese doar clasa de pornire. Paginile Thymeleaf, controllerele, serviciul, modelul, enum-urile, exceptiile si arborele Red-Black nu mai erau in proiect.
 
 ### Ce exista in 1.0
 
@@ -30,11 +30,11 @@ Am analizat folderul de lucru din `linear-factory` in starea de acum, nu ultimul
 - cele 3 controllere
 - paginile `comenzi.html`, `stoc.html`, `solicitari.html` si fragmentul de navigare
 
-Testele ramase inca apeleaza clase care nu mai exista, deci proiectul nu compileaza in 1.0. Asta e starea de start, nu o versiune functionala.
+Testele ramase inca apeleaza clase care nu mai exista, deci proiectul nu compileaza in 1.0. Aceasta este starea de start, nu o versiune functionala.
 
 ### Rulare
 
-Dupa ce rescrii destul cat sa compileze:
+Dupa ce proiectul este rescris destul cat sa compileze:
 
 ```
 .\mvnw.cmd spring-boot:run
