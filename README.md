@@ -12,6 +12,36 @@ Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linea
 
 Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
 
+## Versiunea 1.5
+
+**Versiunea 1.5** — s-au creat paginile si a inceput pachetul `controller`.
+
+Au aparut cele 3 pagini Thymeleaf, fragmentul de navigare, `AppConfig` si primele controllere. `FabricaService` ramane neschimbat fata de 1.4.
+
+Pagini:
+
+- `comenzi.html` — formular de plasare, lista comenzilor, finalizare si anulare
+- `stoc.html` — adaugare bara, materiale, stoc, arbore Best-Fit si audit
+- `solicitari.html` — cereri de laborator, tichete, filtre si tabelul masinariilor
+- `fragments/nav.html` — navigarea dintre cele 3 pagini
+
+Controllere:
+
+- `ComenziController` — `GET /` redirectioneaza catre `/comenzi`; `GET /comenzi` afiseaza lista; `POST /comenzi/plaseaza`, `POST /comenzi/{id}/finalizeaza` si `POST /comenzi/{id}/anuleaza` apeleaza serviciul si intorc mesajul prin redirect
+- `StocController` — clasa creata, inca goala
+- `SolicitariController` — clasa creata, inca goala
+
+`AppConfig` creeaza bean-ul `FabricaService` si apeleaza `incarcaDateDemo` la pornire.
+
+### Ce exista deja
+
+- proiect Maven Spring Boot 4.2.1, Java 21
+- `LinearFactoryApplication`, `application.properties`, `style.css`
+- 10 enum-uri si 4 exceptii
+- interfata `Inspectabil` si cele 7 clase din `model`
+- `RedBlackTree` in pachetul `algorithm`
+- `FabricaService` in pachetul `service`
+
 ## Versiunea 1.4
 
 **Versiunea 1.4** — s-a creat `FabricaService`.

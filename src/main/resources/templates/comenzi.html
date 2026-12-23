@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comenzi — Linear Factory</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar('comenzi')}"></div>
+
+<main class="container">
+    <header class="page-header">
+        <div>
+            <h1>Comenzi</h1>
+            <p>Plasare Best-Fit, finalizare si anulare. Se alege cea mai mica bara suficient de lunga.</p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/stoc}">Stoc</a>
+    </header>
+
+    <div class="alert alert-success" th:if="${mesajSucces}" th:text="${mesajSucces}"></div>
+    <div class="alert alert-error" th:if="${mesajEroare}" th:text="${mesajEroare}"></div>
+
+    <section class="card">
+        <h2>Comanda noua</h2>
+        <form th:action="@{/comenzi/plaseaza}" method="post" class="form-grid">
+            <div class="form-group span-2">
+                <label for="numeClient">Nume client</label>
+                <input type="text" id="numeClient" name="numeClient" placeholder="ex: AutoTech Cluj" required>
+            </div>
+            <div class="form-group">
+                <label for="lungimeMm">Lungime dorita (mm)</label>
+                <input type="number" id="lungimeMm" name="lungimeMm" min="1" placeholder="ex: 1000" required>
+            </div>
+            <div class="form-group">
+                <label for="cantitate">Cantitate (bucati)</label>
+                <input type="number" id="cantitate" name="cantitate" min="1" placeholder="ex: 2" required>
+            </div>
+            <div class="form-group span-2">
+                <button type="submit" class="btn btn-primary">Plaseaza comanda</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>
+            <span>Lista comenzilor</span>
+            <span class="badge" th:text="${#lists.size(comenzi)} + ' comenzi'">0 comenzi</span>
+        </h2>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(comenzi)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Cerinta</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Bare &amp; Rezultat alocare</th>
+                    <th>Actiuni</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${comenzi}">
+                    <td><strong th:text="${c.id}">CMD-001</strong></td>
+                    <td th:text="${c.numeClient}">AutoTech Cluj</td>
+                    <td th:text="${c.cantitate} + ' x ' + ${c.lungimeMm} + ' mm'">1 x 1000 mm</td>
+                    <td th:text="${c.dataCrearii}">2026-12-22</td>
+                    <td>
+                        <span class="badge" th:classappend="'badge-' + ${c.status}"
+                              th:text="${c.status}">ACTIVA</span>
+                    </td>
+                    <td>
+                        <div th:if="${!#lists.isEmpty(c.coduriBareAlocate)}">
+                            <strong>Bare:</strong>
+                            <span th:text="${#strings.listJoin(c.coduriBareAlocate, ', ')}">B-002</span>
+                        </div>
+                        <div class="text-muted" th:if="${c.rezultatAlocare != null}">
+                            Consum: <span th:text="${c.rezultatAlocare.materialConsumatMm} + ' mm'">1000 mm</span> |
+                            Deseu: <span th:text="${c.rezultatAlocare.deseuTotalMm} + ' mm'">0 mm</span>
+                        </div>
+                        <div class="text-muted"
+                             th:if="${c.rezultatAlocare != null and !#lists.isEmpty(c.rezultatAlocare.resturiRefolosibile)}">
+                            Resturi:
+                            <span th:each="rest, iter : ${c.rezultatAlocare.resturiRefolosibile}">
+                                <span th:text="${rest.cod} + ' (' + ${rest.lungimeMm} + ' mm)'">REST-001</span><span th:if="${!iter.last}">, </span>
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-form">
+                            <form th:if="${c.esteActiva()}"
+                                  th:action="@{/comenzi/{id}/finalizeaza(id=${c.id})}" method="post"
+                                  class="inline-form">
+                                <button type="submit" class="btn btn-success btn-sm">Finalizeaza</button>
+                            </form>
+                            <form th:if="${c.esteActiva()}"
+                                  th:action="@{/comenzi/{id}/anuleaza(id=${c.id})}" method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Anulezi comanda si eliberezi barele in stoc?');">
+                                <button type="submit" class="btn btn-warning btn-sm">Anuleaza</button>
+                            </form>
+                            <span class="text-muted" th:if="${!c.esteActiva()}">Fara actiuni</span>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(comenzi)}">Nu exista comenzi inregistrate.</p>
+    </section>
+</main>
+</body>
+</html>

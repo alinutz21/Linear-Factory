@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitari — Linear Factory</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar('solicitari')}"></div>
+
+<main class="container">
+    <header class="page-header">
+        <div>
+            <h1>Solicitari</h1>
+            <p>Cereri de laborator si tichete de asistenta, ordonate dupa urgenta.</p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/comenzi}">Comenzi</a>
+    </header>
+
+    <div class="alert alert-success" th:if="${mesajSucces}" th:text="${mesajSucces}"></div>
+    <div class="alert alert-error" th:if="${mesajEroare}" th:text="${mesajEroare}"></div>
+
+    <div class="grid-2">
+        <section class="card">
+            <h2>Cerere de laborator</h2>
+            <form th:action="@{/solicitari/cerere}" method="post" class="form-grid">
+                <div class="form-group span-2">
+                    <label for="cl-desc">Descriere</label>
+                    <input type="text" id="cl-desc" name="descriere" placeholder="ex: Verificare duritate masinarie M-01" required>
+                </div>
+                <div class="form-group">
+                    <label for="cl-prio">Prioritate</label>
+                    <select id="cl-prio" name="prioritate" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="p : ${prioritati}" th:value="${p}" th:text="${p}">MEDIE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cl-rol">Rol initiator</label>
+                    <select id="cl-rol" name="rolInitiator" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="r : ${roluri}" th:value="${r}" th:text="${r}">INGINER</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cl-tip">Tip test</label>
+                    <select id="cl-tip" name="tipTest" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="t : ${tipuriTest}" th:value="${t}" th:text="${t}">DURITATE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cl-termen">Termen limita</label>
+                    <input type="date" id="cl-termen" name="termenLimita" required>
+                </div>
+                <div class="form-group">
+                    <label for="cl-tipRef">Tip referinta</label>
+                    <select id="cl-tipRef" name="tipReferinta" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="tr : ${tipuriReferinta}" th:value="${tr}" th:text="${tr}">COMANDA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cl-idRef">ID referinta</label>
+                    <input type="text" id="cl-idRef" name="idReferinta" list="referinte-list"
+                           placeholder="ex: CMD-001, M-01" required>
+                </div>
+                <div class="form-group span-2">
+                    <button type="submit" class="btn btn-primary">Inregistreaza cerere</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Tichet de asistenta</h2>
+            <form th:action="@{/solicitari/tichet}" method="post" class="form-grid">
+                <div class="form-group span-2">
+                    <label for="ta-mas">Masinarie</label>
+                    <select id="ta-mas" name="idMasinarie" required>
+                        <option value="">-- Alege masinaria --</option>
+                        <option th:each="m : ${masinarii}" th:value="${m.id}"
+                                th:text="${m.id} + ' (' + ${m.status} + ')'">M-01</option>
+                    </select>
+                </div>
+                <div class="form-group span-2">
+                    <label for="ta-desc">Descriere problema</label>
+                    <input type="text" id="ta-desc" name="descriere" placeholder="ex: Eroare senzor pozitionare axa X" required>
+                </div>
+                <div class="form-group">
+                    <label for="ta-prio">Prioritate</label>
+                    <select id="ta-prio" name="prioritate" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="p : ${prioritati}" th:value="${p}" th:text="${p}">CRITICA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ta-rol">Rol initiator</label>
+                    <select id="ta-rol" name="rolInitiator" required>
+                        <option value="">-- Alege --</option>
+                        <option th:each="r : ${roluri}" th:value="${r}" th:text="${r}">OPERATOR</option>
+                    </select>
+                </div>
+                <div class="form-group span-2">
+                    <button type="submit" class="btn btn-primary">Deschide tichet</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <datalist id="referinte-list">
+        <option th:each="c : ${comenzi}" th:value="${c.id}" th:label="'COMANDA: ' + ${c.id} + ' (' + ${c.numeClient} + ')'"></option>
+        <option th:each="m : ${masinarii}" th:value="${m.id}" th:label="'MASINARIE: ' + ${m.id}"></option>
+    </datalist>
+
+    <section class="card">
+        <h2>Filtre</h2>
+        <form th:action="@{/solicitari}" method="get" class="form-grid">
+            <div class="form-group">
+                <label for="f-prio">Prioritate</label>
+                <select id="f-prio" name="prioritate">
+                    <option value="">Toate</option>
+                    <option th:each="p : ${prioritati}" th:value="${p}" th:text="${p}"
+                            th:selected="${filtruPrioritate == p}">CRITICA</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="f-status">Status</label>
+                <select id="f-status" name="status">
+                    <option value="">Toate</option>
+                    <option th:each="st : ${statusuriFiltru}" th:value="${st}" th:text="${st}"
+                            th:selected="${filtruStatus == st}">DESCHISA</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="f-mas">Doar tichete pentru masinarie</label>
+                <select id="f-mas" name="idMasinarie">
+                    <option value="">Toate solicitarile</option>
+                    <option th:each="m : ${masinarii}" th:value="${m.id}" th:text="${m.id}"
+                            th:selected="${filtruMasinarie == m.id}">M-02</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="inline-form">
+                    <button type="submit" class="btn btn-primary">Aplica filtre</button>
+                    <a class="btn btn-secondary" th:href="@{/solicitari}">Reseteaza</a>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>
+            <span>Lista solicitarilor</span>
+            <span class="badge" th:text="${#lists.size(solicitari)} + ' solicitari'">0 solicitari</span>
+        </h2>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(solicitari)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID / Tip</th>
+                    <th>Descriere</th>
+                    <th>Prioritate &amp; Scor</th>
+                    <th>Status</th>
+                    <th>Detalii</th>
+                    <th>Actiuni</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${solicitari}" th:with="esteCerere=${#strings.startsWith(s.id, 'CL-')}">
+                    <td>
+                        <strong th:text="${s.id}">CL-001</strong><br>
+                        <span class="text-muted" th:text="${esteCerere ? 'Cerere Lab' : 'Tichet'}">Tip</span>
+                    </td>
+                    <td>
+                        <div th:text="${s.descriere}">Descriere</div>
+                        <div class="text-muted" th:text="'Creat: ' + ${s.dataCrearii}">Creat: 2026-12-22</div>
+                    </td>
+                    <td>
+                        <span class="badge" th:classappend="'badge-' + ${s.prioritate}"
+                              th:text="${s.prioritate}">CRITICA</span>
+                        <div class="text-muted note"
+                             th:text="'Scor: ' + ${s.calculeazaScorUrgenta()}">Scor: 100</div>
+                    </td>
+                    <td>
+                        <span class="badge" th:classappend="'badge-' + ${s.statusText}"
+                              th:text="${s.statusText}">DESCHISA</span>
+                    </td>
+                    <td>
+                        <div th:if="${esteCerere}">
+                            <div class="text-muted">
+                                Test: <strong th:text="${s.tipTest}">DURITATE</strong> |
+                                Termen: <span th:text="${s.termenLimita}">2026-12-24</span>
+                            </div>
+                            <div class="text-muted">
+                                Ref: <span th:text="${s.tipReferinta} + ' ' + ${s.idReferinta}">MASINARIE M-01</span>
+                            </div>
+                            <div class="text-muted" th:if="${s.verdict != null}">
+                                Verdict: <strong th:text="${s.verdict}">APROBATA</strong>
+                                <span th:if="${s.observatii != null and !#strings.isEmpty(s.observatii)}"
+                                      th:text="' — ' + ${s.observatii}"></span>
+                            </div>
+                        </div>
+                        <div th:if="${!esteCerere}">
+                            <div class="text-muted">
+                                Masinarie: <strong th:text="${s.masinarie.id}">M-02</strong>
+                            </div>
+                            <div class="text-muted" th:if="${s.rezolutie != null and !#strings.isEmpty(s.rezolutie)}">
+                                Rezolutie: <span th:text="${s.rezolutie}"></span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <form th:if="${esteCerere and s.esteDeschisa()}"
+                              th:action="@{/solicitari/cerere/{id}/evalueaza(id=${s.id})}" method="post"
+                              class="inline-form">
+                            <select name="verdict" required>
+                                <option th:each="v : ${verdicte}" th:value="${v}" th:text="${v}">APROBATA</option>
+                            </select>
+                            <input type="text" name="observatii" placeholder="Observatii (obligatoriu pt respingere)">
+                            <button type="submit" class="btn btn-success btn-sm">Evalueaza</button>
+                        </form>
+                        <span class="text-muted" th:if="${esteCerere and !s.esteDeschisa()}">Evaluata</span>
+
+                        <form th:if="${!esteCerere}"
+                              th:action="@{/solicitari/tichet/{id}/actualizeaza(id=${s.id})}" method="post"
+                              class="inline-form">
+                            <select name="status" required>
+                                <option th:each="st : ${statusuriTichet}" th:value="${st}" th:text="${st}"
+                                        th:selected="${st.name() == s.statusText}">DESCHIS</option>
+                            </select>
+                            <input type="text" name="rezolutie" th:value="${s.rezolutie}" placeholder="Rezolutie...">
+                            <button type="submit" class="btn btn-primary btn-sm">Actualizeaza</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(solicitari)}">Nu exista solicitari care sa corespunda filtrelor.</p>
+    </section>
+
+    <section class="card">
+        <h2>Masinarii</h2>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(masinarii)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nume</th>
+                    <th>Status</th>
+                    <th>Viteza maxima</th>
+                    <th>Toleranta</th>
+                    <th>Ore pana la calibrare</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${masinarii}">
+                    <td><strong th:text="${m.id}">M-01</strong></td>
+                    <td th:text="${m.nume}">Freza CNC 1</td>
+                    <td>
+                        <span class="badge" th:classappend="'badge-' + ${m.status}"
+                              th:text="${m.status}">FUNCTIONALA</span>
+                    </td>
+                    <td th:text="${m.vitezaMaxima}">8000</td>
+                    <td th:text="${m.toleranta}">0.02</td>
+                    <td th:text="${m.orePanaLaCalibrare}">120</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(masinarii)}">Nu exista masinarii inregistrate.</p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar" th:fragment="navbar(activa)">
+    <a class="navbar-brand" th:href="@{/comenzi}">Linear Factory</a>
+    <div class="navbar-links">
+        <a th:href="@{/comenzi}" th:classappend="${activa == 'comenzi'} ? 'active'">Comenzi</a>
+        <a th:href="@{/stoc}" th:classappend="${activa == 'stoc'} ? 'active'">Stoc</a>
+        <a th:href="@{/solicitari}" th:classappend="${activa == 'solicitari'} ? 'active'">Solicitari</a>
+    </div>
+</nav>
+</body>
+</html>

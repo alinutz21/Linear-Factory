@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoc — Linear Factory</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar('stoc')}"></div>
+
+<main class="container">
+    <header class="page-header">
+        <div>
+            <h1>Stoc bare</h1>
+            <p>Adaugare, stergere si ordinea din arborele Best-Fit.</p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/comenzi}">Comenzi</a>
+    </header>
+
+    <div class="alert alert-success" th:if="${mesajSucces}" th:text="${mesajSucces}"></div>
+    <div class="alert alert-error" th:if="${mesajEroare}" th:text="${mesajEroare}"></div>
+
+    <section class="card">
+        <h2>Adauga bara noua</h2>
+        <form th:action="@{/stoc/adauga}" method="post" class="form-grid">
+            <div class="form-group">
+                <label for="add-cod">Cod bara</label>
+                <input type="text" id="add-cod" name="cod" placeholder="ex: B-006" required>
+            </div>
+            <div class="form-group">
+                <label for="add-material">Material</label>
+                <input type="text" id="add-material" name="material" list="materiale-list"
+                       placeholder="ex: Otel C45" required>
+            </div>
+            <div class="form-group">
+                <label for="add-lungime">Lungime (mm)</label>
+                <input type="number" id="add-lungime" name="lungimeMm" min="1" placeholder="ex: 2000" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Adauga in stoc</button>
+            </div>
+        </form>
+        <datalist id="materiale-list">
+            <option th:each="mat : ${materiale}" th:value="${mat}"></option>
+        </datalist>
+    </section>
+
+    <section class="card">
+        <h2>Materiale disponibile in stoc</h2>
+        <div class="tag-list" th:if="${!#lists.isEmpty(materiale)}">
+            <span class="tag" th:each="mat : ${materiale}" th:text="${mat}">Otel C45</span>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(materiale)}">Nu exista materiale disponibile momentan.</p>
+    </section>
+
+    <section class="card">
+        <h2>
+            <span>Toate barele din stoc</span>
+            <span class="badge" th:text="${#lists.size(bare)} + ' bare'">0 bare</span>
+        </h2>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(bare)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Cod</th>
+                    <th>Material</th>
+                    <th>Lungime (mm)</th>
+                    <th>Status</th>
+                    <th>Actiuni</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="bara : ${bare}">
+                    <td><strong th:text="${bara.cod}">B-001</strong></td>
+                    <td th:text="${bara.material}">Otel C45</td>
+                    <td th:text="${bara.lungimeMm} + ' mm'">2500 mm</td>
+                    <td>
+                        <span class="badge" th:classappend="'badge-' + ${bara.status}"
+                              th:text="${bara.status}">DISPONIBILA</span>
+                    </td>
+                    <td>
+                        <form th:if="${bara.status.name() != 'REZERVATA'}"
+                              th:action="@{/stoc/{cod}/sterge(cod=${bara.cod})}" method="post"
+                              class="inline-form"
+                              onsubmit="return confirm('Sigur stergi aceasta bara din stoc?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Sterge</button>
+                        </form>
+                        <button type="button" class="btn btn-danger btn-sm" disabled
+                                th:if="${bara.status.name() == 'REZERVATA'}">Sterge</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(bare)}">Stocul de bare este gol.</p>
+    </section>
+
+    <section class="card">
+        <h2>
+            <span>Bare disponibile, sortate din Red-Black Tree</span>
+            <span class="badge badge-DISPONIBILA" th:text="${#lists.size(bareSortateRbt)} + ' disponibile'">0</span>
+        </h2>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(bareSortateRbt)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Pozitie</th>
+                    <th>Cod</th>
+                    <th>Material</th>
+                    <th>Lungime (mm)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="bara, iter : ${bareSortateRbt}">
+                    <td th:text="${iter.count}">1</td>
+                    <td><strong th:text="${bara.cod}">B-005</strong></td>
+                    <td th:text="${bara.material}">Otel C45</td>
+                    <td th:text="${bara.lungimeMm} + ' mm'">950 mm</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(bareSortateRbt)}">Arborele Best-Fit este gol.</p>
+    </section>
+
+    <section class="card">
+        <h2>
+            <span>Audit conformitate</span>
+            <span class="badge" th:text="${#lists.size(neconformitati)} + ' neconformitati'">0</span>
+        </h2>
+        <ul class="audit-list" th:if="${!#lists.isEmpty(neconformitati)}">
+            <li th:each="raport : ${neconformitati}" th:text="${raport}">Raport</li>
+        </ul>
+        <p class="empty-state" th:if="${#lists.isEmpty(neconformitati)}">Toate masinariile si barele sunt conforme.</p>
+    </section>
+</main>
+</body>
+</html>
