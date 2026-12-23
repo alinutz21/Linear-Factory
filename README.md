@@ -6,40 +6,28 @@ Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linea
 
 ## Versiunea curenta: 1.0
 
-**Versiunea 1.0** — s-a creat punctul de plecare al rescrierii.
+**Versiunea 1.0** — s-a creat scheletul initial al proiectului.
 
-Agentul Grok a analizat folderul de lucru din `linear-factory` in starea de la creare.
+Proiectul porneste de la zero: o aplicatie Spring Boot goala, pregatita pentru pagini web cu Thymeleaf. In aceasta versiune exista doar structura de baza. Logica fabricii, paginile si stilizarea vor fi adaugate in versiunile urmatoare.
 
 ### Ce exista in 1.0
 
 - proiect Maven Spring Boot 4.2.1, Java 21
-- dependinte: `spring-boot-starter-webmvc`, `spring-boot-starter-thymeleaf` si pachetele de test
+- dependinte: `spring-boot-starter-webmvc` si `spring-boot-starter-thymeleaf`
 - `LinearFactoryApplication` — pornirea aplicatiei
 - `application.properties` cu numele `linear-factory`
-- `style.css` — stilul vechi, pastrat
-- teste ramase din varianta compacta: `LinearFactoryApplicationTests`, `PaginiWebTest`, `FabricaServiceTest`
-
-### Ce lipseste fata de varianta compacta anterioara
-
-- enum-urile de domeniu
-- interfata `Inspectabil`
-- exceptiile checked
-- clasele de model
-- `RedBlackTree`
-- `FabricaService` si `AppConfig`
-- cele 3 controllere
-- paginile `comenzi.html`, `stoc.html`, `solicitari.html` si fragmentul de navigare
+- folderul `static/css` cu `style.css`
 
 ### Rulare
-
-Dupa ce proiectul este rescris destul cat sa compileze:
 
 ```
 .\mvnw.cmd spring-boot:run
 ```
 
+Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
+
 ## Istoric
 
 | Versiune | Ce s-a creat |
 | --- | --- |
-| 1.0 | Repo nou de versiuni. Snapshot al rescrierii: schelet Spring Boot, CSS si testele vechi; logica de domeniu si paginile sunt scoase. |
+| 1.0 | Schelet Spring Boot: `pom.xml`, clasa de pornire, `application.properties` si `style.css`. |
