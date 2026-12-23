@@ -4,6 +4,7 @@ import ro.fabrica.linear_factory.enums.StatusComanda;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Comanda {
@@ -74,7 +75,7 @@ public class Comanda {
     }
 
     public List<String> getCoduriBareAlocate() {
-        return coduriBareAlocate;
+        return Collections.unmodifiableList(coduriBareAlocate);
     }
 
     public RezultatAlocare getRezultatAlocare() {

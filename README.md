@@ -12,6 +12,31 @@ Acest depozit pastreaza copiile pe versiuni ale proiectului de facultate **Linea
 
 Aplicatia porneste la [http://localhost:8080](http://localhost:8080).
 
+## Versiunea 1.7
+
+**Versiunea 1.7** — s-au corectat bug-urile din serviciu si din `ComenziController`.
+
+`ComenziController` este acum `@Controller`, deci `/` redirectioneaza catre `/comenzi`, iar pagina de comenzi raspunde.
+
+Corecturi:
+
+- id-ul tichetului foloseste formatul `TA-%03d`
+- `stergeBaraStoc` scoate bara din `bareStoc` dupa cod
+- `finalizeazaComanda` scoate din stoc barele rezervate ale comenzii
+- metoda de finalizare se numeste `finalizeazaComanda`
+- `Comanda.getCoduriBareAlocate()` intoarce o lista nemodificabila
+
+### Ce exista deja
+
+- proiect Maven Spring Boot 4.2.1, Java 21
+- `LinearFactoryApplication`, `application.properties`, `style.css`
+- 10 enum-uri si 4 exceptii
+- interfata `Inspectabil` si cele 7 clase din `model`
+- `RedBlackTree` in pachetul `algorithm`
+- `FabricaService` in pachetul `service`
+- `AppConfig`, cele 3 pagini si fragmentul de navigare
+- `ComenziController`, `StocController` si `SolicitariController`
+
 ## Versiunea 1.6
 
 **Versiunea 1.6** — s-a creat `StocController`.

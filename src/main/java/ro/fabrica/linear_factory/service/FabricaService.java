@@ -96,7 +96,7 @@ public class FabricaService {
             throw new StareInvalidaException("Bara " + bara.getCod() + " este rezervata si nu poate fi stearsa.");
         }
         arboreBestFit.remove(bara);
-        bareStoc.remove(bara);
+        bareStoc.remove(bara.getCod());
         actualizeazaMaterialeDisponibile();
     }
 
@@ -160,13 +160,17 @@ public class FabricaService {
         return comanda;
     }
 
-    public void finalieazaComanda(String idComanda) throws ResursaInexistentaException, StareInvalidaException {
+    public void finalizeazaComanda(String idComanda) throws ResursaInexistentaException, StareInvalidaException {
         Comanda comanda = obtineComanda(idComanda);
         if(!comanda.esteActiva()){
             throw new StareInvalidaException(
                     "Doar o comanda activa poate fi finalizata (status curent: " + comanda.getStatus() + ").");
         }
+        for (String codBara : comanda.getCoduriBareAlocate()) {
+            bareStoc.remove(codBara);
+        }
         comanda.finalizeaza();
+        actualizeazaMaterialeDisponibile();
     }
 
     public void anuleazaComanda(String idComanda) throws ResursaInexistentaException, StareInvalidaException{
@@ -296,7 +300,7 @@ public class FabricaService {
             }
         }
         TichetAsistenta tichet = new TichetAsistenta(
-                String.format("TA-%03%d", ++contorTichete),
+                String.format("TA-%03d", ++contorTichete),
                 descCurata, prioritate, rolInitiator,LocalDate.now(), masinarie);
         solicitari.add(tichet);
         return tichet;

@@ -15,8 +15,7 @@ import ro.fabrica.linear_factory.model.Comanda;
 import ro.fabrica.linear_factory.model.RezultatAlocare;
 import ro.fabrica.linear_factory.service.FabricaService;
 
-import java.net.CookieManager;
-
+@Controller
 public class ComenziController {
 
     private final FabricaService fabricaService;
@@ -59,7 +58,7 @@ public class ComenziController {
     public String finalizeazaComanda(@PathVariable String id,
                                      RedirectAttributes redirectAttributes){
         try{
-            fabricaService.finalieazaComanda(id);
+            fabricaService.finalizeazaComanda(id);
             redirectAttributes.addFlashAttribute("mesajSucces",
                     "Comanda " + id + " a fost finalizata.");
         } catch (ResursaInexistentaException | StareInvalidaException e){
