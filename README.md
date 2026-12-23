@@ -17,7 +17,7 @@ Operatii:
 - `findBestFit(int)` — cea mai mica bara a carei lungime acopera cererea
 - `inOrdine()` — barele sortate crescator
 
-> **AI.** Pentru arbore s-a folosit AI la functiile de inserare si de reparare: `insert`, `reparaInserare` si `reparaStergere`. Restul clasei si restul proiectului nu intra in aceasta nota.
+> **AI.** Pentru arbore s-a folosit AI la functiile de inserare si de reparare: `insert`, `reparaInserare` si `reparaStergere`.
 
 ### Ce exista deja
 
