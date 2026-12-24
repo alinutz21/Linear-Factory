@@ -1,8 +1,8 @@
-# Linear Factory
+# Linear-Factory
 
 > **Atentie.** Aceasta documentatie este facuta de Agentul Grok. Agentul Grok se ocupa de commit-uri, de `git push` si de numerotarea versiunilor.
 
-**Linear Factory** este o aplicatie web de gestiune pentru o fabrica de componente liniare. Proiectul este realizat pentru **Universitatea Tehnica din Cluj-Napoca (UTCN)**, la disciplina **Programare Orientata pe Obiecte**.
+**Linear-Factory** este o aplicatie web de gestiune pentru o fabrica de componente liniare. Proiectul este realizat pentru **Universitatea Tehnica din Cluj-Napoca (UTCN)**, la disciplina **Programare Orientata pe Obiecte**.
 
 Aplicatia urmareste stocul de bare de otel, comenzile clientilor si solicitarile interne ale fabricii. Operatorul poate adauga si sterge bare, poate plasa o comanda cu alocare Best-Fit, poate finaliza sau anula comanda, poate inregistra cereri de laborator si tichete de asistenta, apoi poate filtra solicitarile si vedea auditul de conformitate.
 

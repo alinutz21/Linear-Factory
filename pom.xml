@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>ro.fabrica</groupId>
-	<artifactId>linear-factory</artifactId>
+	<artifactId>Linear-Factory</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>Linear-Factory</name>
 	<description/>
 	<url/>
 	<licenses>
